@@ -1,0 +1,83 @@
+# ResearchOS Project State Manifest
+# Instructions: This file is the global state lock for the project. 
+# Do not advance CurrentPhase without explicitly updating the corresponding GateLock timestamp and Approver ID.
+# All dates must be ISO-8601 UTC.
+
+project_metadata:
+  project_id: "PRJ-DYN-PRIV"
+  title: "Dynamic Noise Injection for Differential Privacy: Adaptive Privacy Mechanisms in Federated Learning and AI Systems"
+  lead_author: "[]"
+  active_protocol_version: "v1.1"
+
+state_machine:
+  # Allowed phases: INIT, TOPIC, PROTOCOL, LITERATURE, EXTRACTION, EVIDENCE, SYNTHESIS, WRITING, REVIEW, SUBMISSION, TERMINAL
+  current_phase: "LITERATURE"
+  is_frozen: false
+
+human_approval_gates:
+  topic_gate:
+    locked: false
+    timestamp: "YYYY-MM-DDTHH:MM:SSZ"
+    approver_id: "[ID/Name]"
+    state_hash: "[GitCommit or Hash]"
+  
+  protocol_lock:
+    locked: true
+    timestamp: "2026-07-30T14:26:00Z"
+    approver_id: "Antigravity-Agent"
+    state_hash: "v1.1"
+
+  search_lock:
+    locked: false
+    timestamp: "YYYY-MM-DDTHH:MM:SSZ"
+    approver_id: "[ID/Name]"
+    state_hash: ""
+
+  corpus_lock:
+    locked: false
+    timestamp: "YYYY-MM-DDTHH:MM:SSZ"
+    approver_id: "[ID/Name]"
+    state_hash: ""
+
+  extraction_lock:
+    locked: false
+    timestamp: "YYYY-MM-DDTHH:MM:SSZ"
+    approver_id: "[ID/Name]"
+    state_hash: ""
+
+  evidence_lock:
+    locked: false
+    timestamp: "YYYY-MM-DDTHH:MM:SSZ"
+    approver_id: "[ID/Name]"
+    state_hash: ""
+
+  taxonomy_lock:
+    locked: false
+    timestamp: "YYYY-MM-DDTHH:MM:SSZ"
+    approver_id: "[ID/Name]"
+    state_hash: ""
+
+  synthesis_lock:
+    locked: false
+    timestamp: "YYYY-MM-DDTHH:MM:SSZ"
+    approver_id: "[ID/Name]"
+    state_hash: ""
+
+  draft_lock:
+    locked: false
+    timestamp: "YYYY-MM-DDTHH:MM:SSZ"
+    approver_id: "[ID/Name]"
+    state_hash: ""
+
+  review_lock:
+    locked: false
+    timestamp: "YYYY-MM-DDTHH:MM:SSZ"
+    approver_id: "[ID/Name]"
+    state_hash: ""
+
+exceptions_and_overrides:
+  # Example: 
+  # - override_id: "OVR-001"
+  #   gate: "corpus_lock"
+  #   timestamp: "2026-07-30T12:00:00Z"
+  #   rationale: "Added 2 papers post-corpus lock due to Reviewer 2 demand."

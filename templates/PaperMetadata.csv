@@ -1,0 +1,3 @@
+GlobalID,Title,Authors,Year,Venue,DOI,Source_DB,IntakeState
+PPR-Example3,Dynamic Noise Injection for Time-Series,Smith et al.,2025,IEEE T-IFS,10.1109/TIFS.2025.001,"Scopus;IEEE",ACCEPTED
+PPR-Example4,Adaptive Epsilon Scaling in SGD,Jones et al.,2026,ACM CCS,10.1145/CCS.2026.042,"ACM",ACCEPTED

@@ -1,0 +1,12 @@
+{
+  "project_id": "demo-001",
+  "name": "CRISPR Therapeutics Efficacy",
+  "description": "A systematic review of CRISPR-Cas9 off-target effects.",
+  "papers": [
+    {
+      "id": "10.1038/s41587-020-0555-7",
+      "title": "High-fidelity CRISPR-Cas9 nucleases",
+      "status": "parsed"
+    }
+  ]
+}

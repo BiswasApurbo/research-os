@@ -1,0 +1,5 @@
+GlobalID,Phase,Decision,CriterionID,EvaluatorID,Timestamp,Notes
+PPR-Example1,1,Include,,ResearcherA,2026-07-30T10:00:00Z,Matches title and abstract.
+PPR-Example2,1,Exclude,EC1,ResearcherA,2026-07-30T10:05:00Z,Not applied to differential privacy.
+PPR-Example1,2,Exclude,EC3,ResearcherB,2026-07-31T09:00:00Z,Full text reveals static noise, not dynamic.
+PPR-Example3,2,Accept,,ResearcherB,2026-07-31T09:30:00Z,Meets all inclusion criteria.
