@@ -4,6 +4,8 @@ A local-first operating system for a researcher's papers, experiments, reviews a
 
 ![Dashboard](docs/dashboard.png)
 
+**Live:** https://research-os-peach.vercel.app
+
 No account, no server database, no API keys. Your data stays in your browser.
 
 ![Results verifier flagging three values that do not reconcile](docs/verifier.png)
