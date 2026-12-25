@@ -15,8 +15,19 @@ export const NAV: { group: string; items: NavItem[] }[] = [
     items: [{ href: "/", label: "Dashboard", key: "h", about: "What needs you today" }],
   },
   {
-    group: "",
+    group: "Paper",
     items: [
+      { href: "/manuscripts", label: "Manuscripts", key: "m", module: "manuscripts", about: "Status, drafts, coauthors and claims" },
+      /*P5*/
+    ],
+  },
+  /*P3*/
+  /*P6*/
+  {
+    group: "Workspace",
+    items: [
+      { href: "/projects", label: "Projects", key: "p", about: "Group papers and runs" },
+      { href: "/guide", label: "Guided path", key: "g", about: "From run to accepted paper" },
       { href: "/settings", label: "Settings", key: "s", about: "Modules, backup, import and export" },
     ],
   },
