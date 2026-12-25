@@ -21,7 +21,14 @@ export const NAV: { group: string; items: NavItem[] }[] = [
       /*P5*/
     ],
   },
-  /*P3*/
+  {
+    group: "Evidence",
+    items: [
+      /*P4*/
+      { href: "/verifier", label: "Results verifier", key: "v", module: "verifier", about: "Recompute reported metrics" },
+      /*P6b*/
+    ],
+  },
   /*P6*/
   {
     group: "Workspace",
