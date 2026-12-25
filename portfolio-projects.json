@@ -5,7 +5,7 @@
     "tagline": "A local-first operating system for manuscripts, experiments, reviews and deadlines.",
     "description": "Research OS recomputes reported metrics from confusion matrices, tables, scores and ROC points, shows the arithmetic, and flags values that cannot be right. Manuscript claims link to the experiment or verification behind them and are re-checked against it. It also tracks drafts, reviewer responses, citations, figures and submission deadlines. Data stays in the browser; there are no accounts and no API keys.",
     "repository": "https://github.com/BiswasApurbo/research-os",
-    "demo": null,
+    "demo": "https://research-os-peach.vercel.app",
     "status": "complete",
     "year": 2026,
     "stack": ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Zod", "Vitest", "Playwright"],

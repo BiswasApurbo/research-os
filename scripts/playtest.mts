@@ -8,7 +8,8 @@ import { mkdirSync, readFileSync } from "node:fs";
 import { chromium, type BrowserContext, type Page } from "playwright-core";
 
 const PORT = 3123;
-const URL = `http://localhost:${PORT}`;
+/** Set BASE_URL to test a deployed copy instead of starting a local server. */
+const URL = process.env.BASE_URL ?? `http://localhost:${PORT}`;
 const SHOTS = process.env.SHOTS;
 const failures: string[] = [];
 let passed = 0;
@@ -18,7 +19,7 @@ const ok = (cond: unknown, what: string) => {
   else failures.push(what);
 };
 
-const server = spawn("npx", ["next", "start", "-p", String(PORT)], { stdio: "ignore", detached: true });
+const server = process.env.BASE_URL ? null : spawn("npx", ["next", "start", "-p", String(PORT)], { stdio: "ignore", detached: true });
 for (let i = 0; ; i++) {
   if (await fetch(URL).then((r) => r.ok, () => false)) break;
   if (i > 60) throw new Error("The server did not start. Run npm run build first.");
@@ -315,7 +316,7 @@ await Promise.all([
 ]);
 
 await browser.close();
-process.kill(-server.pid!);
+if (server) process.kill(-server.pid!);
 console.log(`${passed} checks passed, ${failures.length} failed`);
 for (const f of failures) console.log(`- ${f}`);
 process.exit(failures.length ? 1 : 0);
