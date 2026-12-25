@@ -1,0 +1,703 @@
+{
+  "app": "research-os",
+  "schemaVersion": 1,
+  "exportedAt": "2027-01-04T09:00:00.000Z",
+  "data": {
+    "projects": [
+      {
+        "id": "demo-p-leaf",
+        "demo": true,
+        "createdAt": "2026-10-06T09:00:00.000Z",
+        "updatedAt": "2027-01-03T09:00:00.000Z",
+        "name": "Leaf disease screening (demo)",
+        "description": "Fictional project: telling healthy leaves from diseased ones in photographs."
+      },
+      {
+        "id": "demo-p-pump",
+        "demo": true,
+        "createdAt": "2026-10-26T09:00:00.000Z",
+        "updatedAt": "2027-01-03T09:00:00.000Z",
+        "name": "Pump fault detection (demo)",
+        "description": "Fictional project: finding failing pumps from vibration signals."
+      }
+    ],
+    "manuscripts": [
+      {
+        "id": "demo-m-leaf",
+        "demo": true,
+        "createdAt": "2026-10-16T09:00:00.000Z",
+        "updatedAt": "2027-01-03T09:00:00.000Z",
+        "projectId": "demo-p-leaf",
+        "title": "Demo: Lightweight leaf disease screening on low-cost phones",
+        "venue": "Journal of Imaginary Agriculture (fictional)",
+        "venueType": "journal",
+        "fallbackVenues": "Example Letters (fictional)",
+        "submissionId": "DEMO-2041",
+        "status": "revision",
+        "statusHistory": [
+          {
+            "id": "h1",
+            "status": "draft",
+            "at": "2026-10-16T09:00:00.000Z",
+            "note": ""
+          },
+          {
+            "id": "h2",
+            "status": "submitted",
+            "at": "2026-11-13T09:00:00.000Z",
+            "note": ""
+          },
+          {
+            "id": "h3",
+            "status": "under_review",
+            "at": "2026-11-20T09:00:00.000Z",
+            "note": ""
+          },
+          {
+            "id": "h4",
+            "status": "revision",
+            "at": "2026-12-29T09:00:00.000Z",
+            "note": "Major revision requested"
+          }
+        ],
+        "coauthors": [
+          {
+            "id": "a1",
+            "name": "Ada Example",
+            "affiliation": "Example University",
+            "contribution": "Method, writing",
+            "corresponding": true
+          },
+          {
+            "id": "a2",
+            "name": "Sam Placeholder",
+            "affiliation": "Example Institute",
+            "contribution": "Data collection",
+            "corresponding": false
+          }
+        ],
+        "deadlines": [],
+        "versions": [
+          {
+            "id": "v1",
+            "label": "v1 submitted",
+            "date": "2026-11-13",
+            "summary": "Version sent to the journal.",
+            "link": "",
+            "content": "We screen leaves for disease with a small network.\nAccuracy on the test set is 0.92.\nThe model runs on a phone."
+          },
+          {
+            "id": "v2",
+            "label": "v2 revision",
+            "date": "2027-01-01",
+            "summary": "Adds the seed study reviewer 1 asked for.",
+            "link": "",
+            "content": "We screen leaves for disease with a small network.\nAccuracy on the test set is 0.92 and F1 is 0.918.\nResults are repeated over five seeds.\nThe model runs on a phone."
+          }
+        ],
+        "claims": [
+          {
+            "id": "c1",
+            "text": "The compact model reaches an accuracy of 0.920 on the held-out test set.",
+            "reported": "0.920",
+            "location": "Section 4.1",
+            "source": {
+              "kind": "experiment",
+              "experimentId": "demo-e-leaf-2",
+              "metric": "Accuracy"
+            }
+          },
+          {
+            "id": "c2",
+            "text": "Its F1 score is 0.93.",
+            "reported": "0.93",
+            "location": "Abstract",
+            "source": {
+              "kind": "experiment",
+              "experimentId": "demo-e-leaf-2",
+              "metric": "F1"
+            }
+          },
+          {
+            "id": "c3",
+            "text": "Inference takes under 50 ms on a mid-range phone.",
+            "reported": "50",
+            "location": "Section 5",
+            "source": {
+              "kind": "none"
+            }
+          }
+        ],
+        "notes": "Demo record. Claim 2 is wrong on purpose, and claim 3 has no source, to show how tracing reports them."
+      },
+      {
+        "id": "demo-m-pump",
+        "demo": true,
+        "createdAt": "2026-11-25T09:00:00.000Z",
+        "updatedAt": "2027-01-03T09:00:00.000Z",
+        "projectId": "demo-p-pump",
+        "title": "Demo: Early pump fault detection from short vibration windows",
+        "venue": "Workshop on Pretend Machinery (fictional)",
+        "venueType": "workshop",
+        "fallbackVenues": "",
+        "submissionId": "",
+        "status": "draft",
+        "statusHistory": [
+          {
+            "id": "h1",
+            "status": "draft",
+            "at": "2026-11-25T09:00:00.000Z",
+            "note": ""
+          }
+        ],
+        "coauthors": [
+          {
+            "id": "a1",
+            "name": "Ada Example",
+            "affiliation": "Example University",
+            "contribution": "",
+            "corresponding": true
+          }
+        ],
+        "deadlines": [
+          {
+            "id": "d1",
+            "label": "Internal full draft",
+            "local": "2027-01-13T18:00",
+            "timezone": "UTC",
+            "done": false
+          }
+        ],
+        "versions": [
+          {
+            "id": "v1",
+            "label": "Outline",
+            "date": "2026-11-27",
+            "summary": "Section headings and one figure.",
+            "link": "",
+            "content": ""
+          }
+        ],
+        "claims": [],
+        "notes": ""
+      },
+      {
+        "id": "demo-m-survey",
+        "demo": true,
+        "createdAt": "2026-06-18T09:00:00.000Z",
+        "updatedAt": "2027-01-03T09:00:00.000Z",
+        "projectId": null,
+        "title": "Demo: A short survey of placeholder methods",
+        "venue": "Example Letters (fictional)",
+        "venueType": "journal",
+        "fallbackVenues": "",
+        "submissionId": "DEMO-0007",
+        "status": "accepted",
+        "statusHistory": [
+          {
+            "id": "h1",
+            "status": "draft",
+            "at": "2026-06-18T09:00:00.000Z",
+            "note": ""
+          },
+          {
+            "id": "h2",
+            "status": "submitted",
+            "at": "2026-08-07T09:00:00.000Z",
+            "note": ""
+          },
+          {
+            "id": "h3",
+            "status": "under_review",
+            "at": "2026-08-17T09:00:00.000Z",
+            "note": ""
+          },
+          {
+            "id": "h4",
+            "status": "accepted",
+            "at": "2026-12-15T09:00:00.000Z",
+            "note": ""
+          }
+        ],
+        "coauthors": [],
+        "deadlines": [],
+        "versions": [],
+        "claims": [],
+        "notes": ""
+      }
+    ],
+    "experiments": [
+      {
+        "id": "demo-e-leaf-1",
+        "demo": true,
+        "createdAt": "2026-11-05T09:00:00.000Z",
+        "updatedAt": "2027-01-03T09:00:00.000Z",
+        "projectId": "demo-p-leaf",
+        "name": "Leaf baseline",
+        "date": "2026-11-07",
+        "status": "completed",
+        "dataset": "Fictional Leaf Photos",
+        "datasetVersion": "v1.0",
+        "config": "model: small-cnn\nepochs: 30",
+        "seed": "7",
+        "hyperparameters": [
+          {
+            "id": "h1",
+            "key": "learning rate",
+            "value": "0.001"
+          },
+          {
+            "id": "h2",
+            "key": "batch size",
+            "value": "32"
+          },
+          {
+            "id": "h3",
+            "key": "augmentation",
+            "value": "none"
+          }
+        ],
+        "metrics": [
+          {
+            "id": "m1",
+            "name": "Accuracy",
+            "value": 0.87,
+            "direction": "higher"
+          },
+          {
+            "id": "m2",
+            "name": "Precision",
+            "value": 0.8936170212765957,
+            "direction": "higher"
+          },
+          {
+            "id": "m3",
+            "name": "Recall",
+            "value": 0.84,
+            "direction": "higher"
+          },
+          {
+            "id": "m4",
+            "name": "F1",
+            "value": 0.865979381443299,
+            "direction": "higher"
+          },
+          {
+            "id": "m5",
+            "name": "Loss",
+            "value": 0.341,
+            "direction": "lower"
+          }
+        ],
+        "artefacts": [],
+        "checklist": {
+          "dataVersioned": "yes",
+          "splitsSaved": "no",
+          "seedFixed": "yes",
+          "configSaved": "yes",
+          "environmentRecorded": "no",
+          "hardwareRecorded": "na",
+          "codeTagged": "no",
+          "metricsScripted": "yes",
+          "artefactsStored": "no",
+          "repeatedRuns": "no"
+        },
+        "notes": "Demo run with made-up counts."
+      },
+      {
+        "id": "demo-e-leaf-2",
+        "demo": true,
+        "createdAt": "2026-12-23T09:00:00.000Z",
+        "updatedAt": "2027-01-03T09:00:00.000Z",
+        "projectId": "demo-p-leaf",
+        "name": "Leaf compact model",
+        "date": "2026-12-25",
+        "status": "completed",
+        "dataset": "Fictional Leaf Photos",
+        "datasetVersion": "v1.1",
+        "config": "model: compact-cnn\nepochs: 40",
+        "seed": "7",
+        "hyperparameters": [
+          {
+            "id": "h1",
+            "key": "learning rate",
+            "value": "0.0005"
+          },
+          {
+            "id": "h2",
+            "key": "batch size",
+            "value": "32"
+          },
+          {
+            "id": "h3",
+            "key": "augmentation",
+            "value": "flip, crop"
+          }
+        ],
+        "metrics": [
+          {
+            "id": "m1",
+            "name": "Accuracy",
+            "value": 0.92,
+            "direction": "higher"
+          },
+          {
+            "id": "m2",
+            "name": "Precision",
+            "value": 0.9375,
+            "direction": "higher"
+          },
+          {
+            "id": "m3",
+            "name": "Recall",
+            "value": 0.9,
+            "direction": "higher"
+          },
+          {
+            "id": "m4",
+            "name": "F1",
+            "value": 0.9183673469387755,
+            "direction": "higher"
+          },
+          {
+            "id": "m5",
+            "name": "Loss",
+            "value": 0.214,
+            "direction": "lower"
+          }
+        ],
+        "artefacts": [
+          {
+            "id": "a1",
+            "label": "Predictions file (demo, no link)",
+            "url": ""
+          }
+        ],
+        "checklist": {
+          "dataVersioned": "yes",
+          "splitsSaved": "yes",
+          "seedFixed": "yes",
+          "configSaved": "yes",
+          "environmentRecorded": "yes",
+          "hardwareRecorded": "no",
+          "codeTagged": "yes",
+          "metricsScripted": "yes",
+          "artefactsStored": "yes",
+          "repeatedRuns": "no"
+        },
+        "notes": "Demo run with made-up counts."
+      },
+      {
+        "id": "demo-e-pump-1",
+        "demo": true,
+        "createdAt": "2027-01-03T09:00:00.000Z",
+        "updatedAt": "2027-01-03T09:00:00.000Z",
+        "projectId": "demo-p-pump",
+        "name": "Pump window length 2 s",
+        "date": "2027-01-04",
+        "status": "completed",
+        "dataset": "Fictional Pump Vibrations",
+        "datasetVersion": "",
+        "config": "",
+        "seed": "",
+        "hyperparameters": [
+          {
+            "id": "h1",
+            "key": "window",
+            "value": "2 s"
+          }
+        ],
+        "metrics": [
+          {
+            "id": "m1",
+            "name": "Accuracy",
+            "value": 0.81,
+            "direction": "higher"
+          },
+          {
+            "id": "m2",
+            "name": "Recall",
+            "value": 0.74,
+            "direction": "higher"
+          }
+        ],
+        "artefacts": [],
+        "checklist": {
+          "dataVersioned": "no",
+          "splitsSaved": "no",
+          "seedFixed": "yes",
+          "configSaved": "no",
+          "environmentRecorded": "no",
+          "hardwareRecorded": "no",
+          "codeTagged": "no",
+          "metricsScripted": "yes",
+          "artefactsStored": "no",
+          "repeatedRuns": "no"
+        },
+        "notes": "“Seed fixed” is ticked without a seed on purpose, to show the warning."
+      },
+      {
+        "id": "demo-e-pump-2",
+        "demo": true,
+        "createdAt": "2027-01-03T09:00:00.000Z",
+        "updatedAt": "2027-01-03T09:00:00.000Z",
+        "projectId": "demo-p-pump",
+        "name": "Pump window length 5 s",
+        "date": "2027-01-08",
+        "status": "planned",
+        "dataset": "Fictional Pump Vibrations",
+        "datasetVersion": "",
+        "config": "",
+        "seed": "",
+        "hyperparameters": [],
+        "metrics": [],
+        "artefacts": [],
+        "checklist": {
+          "dataVersioned": "no",
+          "splitsSaved": "no",
+          "seedFixed": "no",
+          "configSaved": "no",
+          "environmentRecorded": "no",
+          "hardwareRecorded": "no",
+          "codeTagged": "no",
+          "metricsScripted": "no",
+          "artefactsStored": "no",
+          "repeatedRuns": "no"
+        },
+        "notes": ""
+      }
+    ],
+    "verifications": [
+      {
+        "id": "demo-v-ok",
+        "demo": true,
+        "createdAt": "2026-12-26T09:00:00.000Z",
+        "updatedAt": "2027-01-03T09:00:00.000Z",
+        "title": "Demo: compact model, table 2",
+        "manuscriptId": "demo-m-leaf",
+        "input": {
+          "mode": "matrix",
+          "text": "188 12\n20 180",
+          "orientation": "actual-rows",
+          "positiveIndex": 1,
+          "reported": "Accuracy: 0.92\nPrecision: 0.938\nRecall: 0.90\nSpecificity: 0.94\nF1: 0.918"
+        },
+        "notes": "Worked example."
+      },
+      {
+        "id": "demo-v-bad",
+        "demo": true,
+        "createdAt": "2026-12-27T09:00:00.000Z",
+        "updatedAt": "2027-01-03T09:00:00.000Z",
+        "title": "Demo: inconsistent on purpose",
+        "manuscriptId": "demo-m-leaf",
+        "input": {
+          "mode": "matrix",
+          "text": "188 12\n20 180",
+          "orientation": "actual-rows",
+          "positiveIndex": 1,
+          "reported": "Accuracy: 0.947\nPrecision: 0.937\nRecall: 0.90\nF1: 0.941\nAUC: 0.998"
+        },
+        "notes": "Worked example with altered numbers."
+      }
+    ],
+    "reviews": [
+      {
+        "id": "demo-r-leaf",
+        "demo": true,
+        "createdAt": "2026-12-29T09:00:00.000Z",
+        "updatedAt": "2027-01-03T09:00:00.000Z",
+        "manuscriptId": "demo-m-leaf",
+        "title": "Demo: round 1, fictional reviewers",
+        "round": 1,
+        "received": "2026-12-29",
+        "due": {
+          "local": "2027-01-28T23:59",
+          "timezone": "UTC"
+        },
+        "opening": "We thank the reviewers for their comments. (Fictional demo letter.)",
+        "items": [
+          {
+            "id": "i1",
+            "reviewer": "Fictional Reviewer 1",
+            "number": "1.1",
+            "severity": "major",
+            "comment": "[Fictional demo comment] Results come from one random seed. Please report variation.",
+            "response": "We agree and now repeat each run with five seeds.",
+            "change": "Added a seed study and a table of means.",
+            "location": "Section 4.2, Table 3",
+            "status": "done"
+          },
+          {
+            "id": "i2",
+            "reviewer": "Fictional Reviewer 1",
+            "number": "1.2",
+            "severity": "minor",
+            "comment": "[Fictional demo comment] The abstract and Table 2 give different F1 scores.",
+            "response": "Thank you for catching this. We are correcting the abstract.",
+            "change": "",
+            "location": "Abstract",
+            "status": "drafted"
+          },
+          {
+            "id": "i3",
+            "reviewer": "Fictional Reviewer 2",
+            "number": "2.1",
+            "severity": "major",
+            "comment": "[Fictional demo comment] How was phone latency measured?",
+            "response": "",
+            "change": "",
+            "location": "",
+            "status": "open"
+          }
+        ]
+      }
+    ],
+    "citations": [
+      {
+        "id": "demo-c-1",
+        "demo": true,
+        "createdAt": "2026-11-05T09:00:00.000Z",
+        "updatedAt": "2027-01-03T09:00:00.000Z",
+        "key": "example2020placeholder",
+        "type": "article",
+        "fields": {
+          "title": "{Demo entry}: A placeholder study of nothing in particular",
+          "author": "Example, Ada and Placeholder, Sam",
+          "journal": "Journal of Imaginary Agriculture (fictional)",
+          "year": "2020",
+          "note": "Fictional demo entry, not a real publication"
+        },
+        "tags": [
+          "demo",
+          "leaves"
+        ],
+        "status": "read",
+        "notes": "Fictional entry."
+      },
+      {
+        "id": "demo-c-2",
+        "demo": true,
+        "createdAt": "2026-11-15T09:00:00.000Z",
+        "updatedAt": "2027-01-03T09:00:00.000Z",
+        "key": "placeholder2020study",
+        "type": "article",
+        "fields": {
+          "title": "Demo Entry: A Placeholder Study of Nothing in Particular",
+          "author": "A. Example and S. Placeholder",
+          "year": "2020",
+          "note": "Fictional demo entry, duplicated on purpose"
+        },
+        "tags": [
+          "demo"
+        ],
+        "status": "to_read",
+        "notes": "Duplicate on purpose, to show duplicate detection."
+      },
+      {
+        "id": "demo-c-3",
+        "demo": true,
+        "createdAt": "2026-12-05T09:00:00.000Z",
+        "updatedAt": "2027-01-03T09:00:00.000Z",
+        "key": "sample2022pretend",
+        "type": "inproceedings",
+        "fields": {
+          "title": "Demo entry: Pretend signals from pretend pumps",
+          "author": "Sample, Robin",
+          "booktitle": "Proceedings of the Workshop on Pretend Machinery (fictional)",
+          "year": "2022",
+          "note": "Fictional demo entry, not a real publication"
+        },
+        "tags": [
+          "demo",
+          "pumps"
+        ],
+        "status": "reading",
+        "notes": ""
+      }
+    ],
+    "deadlines": [
+      {
+        "id": "demo-d-1",
+        "demo": true,
+        "createdAt": "2026-12-15T09:00:00.000Z",
+        "updatedAt": "2027-01-03T09:00:00.000Z",
+        "venue": "Workshop on Pretend Machinery (fictional)",
+        "kind": "full_paper",
+        "local": "2027-01-31T23:59",
+        "timezone": "AoE",
+        "url": "",
+        "fee": "",
+        "feeSourceUrl": "",
+        "indexing": [
+          {
+            "id": "x1",
+            "index": "Example Index",
+            "sourceUrl": "",
+            "checkedOn": null
+          }
+        ],
+        "effortDays": 12,
+        "bufferDays": 3,
+        "weekdaysOnly": true,
+        "manuscriptId": "demo-m-pump",
+        "notes": "Fictional venue. Fee and indexing stay “Not verified” because no source is recorded."
+      },
+      {
+        "id": "demo-d-2",
+        "demo": true,
+        "createdAt": "2026-12-15T09:00:00.000Z",
+        "updatedAt": "2027-01-03T09:00:00.000Z",
+        "venue": "Symposium on Made-Up Vision (fictional)",
+        "kind": "abstract",
+        "local": "2027-03-20T17:00",
+        "timezone": "Europe/London",
+        "url": "",
+        "fee": "",
+        "feeSourceUrl": "",
+        "indexing": [],
+        "effortDays": 5,
+        "bufferDays": 2,
+        "weekdaysOnly": false,
+        "manuscriptId": null,
+        "notes": ""
+      }
+    ],
+    "figures": [
+      {
+        "id": "demo-f-1",
+        "demo": true,
+        "createdAt": "2026-12-30T09:00:00.000Z",
+        "updatedAt": "2027-01-03T09:00:00.000Z",
+        "name": "Demo: confusion matrix of the compact model",
+        "manuscriptId": "demo-m-leaf",
+        "imageId": null,
+        "fileName": "confusion.pdf",
+        "chartType": "Confusion matrix",
+        "what": "Confusion matrix of the compact model on held-out leaves",
+        "dataset": "Fictional Leaf Photos v1.1, 400 test images",
+        "metric": "Counts per actual and predicted class",
+        "takeaway": "The model misses 20 of 200 diseased leaves and wrongly flags 12 of 200 healthy ones",
+        "altText": "",
+        "label": "fig:confusion",
+        "width": "0.8\\linewidth",
+        "placement": "t"
+      }
+    ]
+  },
+  "settings": {
+    "modules": {
+      "manuscripts": true,
+      "verifier": true,
+      "experiments": true,
+      "figures": true,
+      "reviews": true,
+      "citations": true,
+      "deadlines": true
+    },
+    "showGuide": true,
+    "shortcuts": true,
+    "demoNoticeDismissed": false
+  },
+  "images": {}
+}
