@@ -10,7 +10,7 @@ import { CitationRow } from "./_components/citation-row";
 import { DuplicatesPanel } from "./_components/duplicates";
 import { ImportDialog } from "./_components/import-dialog";
 import { STATUS_LABELS, toBibtex } from "./_components/shared";
-import { clearHash, useHash } from "./_components/use-hash";
+import { clearHash, useHash } from "@/components/use-hash";
 
 const NO_FILTERS = { query: "", tag: "", status: "", duplicates: false };
 

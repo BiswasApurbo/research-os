@@ -27,10 +27,13 @@ export const NAV: { group: string; items: NavItem[] }[] = [
     items: [
       { href: "/experiments", label: "Experiments", key: "e", module: "experiments", about: "Runs, comparison and checklists" },
       { href: "/verifier", label: "Results verifier", key: "v", module: "verifier", about: "Recompute reported metrics" },
-      /*P6b*/
+      { href: "/figures", label: "Figures", key: "f", module: "figures", about: "Captions, alt text and LaTeX" },
     ],
   },
-  /*P6*/
+  {
+    group: "Time",
+    items: [{ href: "/deadlines", label: "Deadline radar", key: "d", module: "deadlines", about: "Calls, countdowns and safe starts" }],
+  },
   {
     group: "Workspace",
     items: [
