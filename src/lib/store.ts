@@ -305,7 +305,9 @@ export async function replaceAll(
   build: (state: AppState) => { data: Data; settings?: Settings },
   images: Images = {},
 ): Promise<void> {
-  await makeBackup(reason);
+  await makeBackup(reason).catch((e) => {
+    throw new Error(`A backup could not be made first: ${e instanceof Error ? e.message : "storage refused it"}`);
+  });
   for (const [id, dataUrl] of Object.entries(images)) {
     if (!(await idb.get("images", id))) await idb.put("images", id, { dataUrl, at: Date.now() } satisfies StoredImage);
   }
@@ -317,7 +319,7 @@ export async function replaceAll(
     settings: built.settings ?? state.settings,
   };
   const error = write(next);
-  if (error) throw new Error(`Nothing was changed: ${error}`);
+  if (error) throw new Error(error);
   snapshot = { ...current(), state: next, saveError: null };
   emit();
 }

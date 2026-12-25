@@ -1,10 +1,11 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { isEnabled, NAV } from "@/lib/modules";
 import type { Settings } from "@/lib/schema";
 import { collectImageGarbage, dismissRecovery, exportAll, updateSettings, useSnapshot } from "@/lib/store";
+import { Commands } from "./palette";
 import { Toaster } from "./toast";
 import { Button, ButtonLink, Dialog, Notice, cx, download } from "./ui";
 
@@ -53,10 +54,19 @@ function Loading() {
   );
 }
 
+const WIDE = "(min-width: 48rem)";
+function subscribeWide(l: () => void) {
+  const m = window.matchMedia(WIDE);
+  m.addEventListener("change", l);
+  return () => m.removeEventListener("change", l);
+}
+
 export function Shell({ children }: { children: ReactNode }) {
   const snap = useSnapshot();
   const [menu, setMenu] = useState(false);
   const ready = snap !== null;
+  // One instance only: it owns the keyboard shortcuts, and a hidden parent would hide its dialogs.
+  const wide = useSyncExternalStore(subscribeWide, () => window.matchMedia(WIDE).matches, () => true);
 
   useEffect(() => {
     // Housekeeping only; a browser without IndexedDB simply has nothing to clean.
@@ -72,11 +82,15 @@ export function Shell({ children }: { children: ReactNode }) {
       </a>
       <aside className="sticky top-0 hidden h-dvh overflow-y-auto border-r border-line px-3 py-5 md:block">
         <Link href="/" className="mb-5 block px-3 text-lg font-semibold tracking-tight">Research OS</Link>
+        {snap && wide && <Commands state={snap.state} />}
         {snap && <Nav settings={snap.state.settings} />}
       </aside>
       <header className="sticky top-0 z-20 flex items-center justify-between gap-2 border-b border-line bg-page px-4 py-2 md:hidden">
         <Link href="/" className="font-semibold tracking-tight">Research OS</Link>
-        <Button small onClick={() => setMenu(true)} disabled={!snap}>Menu</Button>
+        <div className="flex gap-2">
+          {snap && !wide && <Commands state={snap.state} />}
+          <Button small onClick={() => setMenu(true)} disabled={!snap}>Menu</Button>
+        </div>
       </header>
       {snap && (
         <Dialog open={menu} onClose={() => setMenu(false)} title="Menu">
