@@ -18,7 +18,8 @@ export const NAV: { group: string; items: NavItem[] }[] = [
     group: "Paper",
     items: [
       { href: "/manuscripts", label: "Manuscripts", key: "m", module: "manuscripts", about: "Status, drafts, coauthors and claims" },
-      /*P5*/
+      { href: "/reviews", label: "Reviewer responses", key: "r", module: "reviews", about: "Comments, answers and the letter" },
+      { href: "/citations", label: "Citations", key: "c", module: "citations", about: "BibTeX library and duplicates" },
     ],
   },
   {

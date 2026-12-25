@@ -6,7 +6,7 @@
  */
 import { useSyncExternalStore } from "react";
 import { idb } from "./idb";
-import { emptyData, repairReferences, withoutDemo } from "./integrity";
+import { emptyData, relink, repairReferences, withoutDemo } from "./integrity";
 import { buildExport, IMAGE_DATA_URL, type Images } from "./io";
 import { newId } from "./id";
 import {
@@ -211,10 +211,11 @@ export function remove<C extends Collection>(collection: C, id: string): () => v
   return () => {
     const now = sync().state;
     if (now === after) return commit(state);
-    // Something else changed since: put the record back without reverting that work.
+    // Something else changed since: put the record and the links to it back without reverting that work.
     const nowRows = now.data[collection] as RecordOf<C>[];
     if (nowRows.some((r) => r.id === id)) return;
-    commit(setCollection(now, collection, [...nowRows.slice(0, index), removed, ...nowRows.slice(index)]));
+    const restored = setCollection(now, collection, [...nowRows.slice(0, index), removed, ...nowRows.slice(index)]);
+    commit({ ...restored, data: relink(restored.data, state.data, id) });
   };
 }
 
