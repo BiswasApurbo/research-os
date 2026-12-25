@@ -94,7 +94,7 @@ function Manuscripts() {
           onClose={() => setAdding(false)}
           onSave={(v) => {
             const m = create("manuscripts", { ...manuscriptPatch(v), statusHistory: [{ id: newId(), status: "draft", at: new Date().toISOString(), note: "" }] });
-            router.push(`/manuscripts/${m.id}`);
+            return () => router.push(`/manuscripts/${m.id}`);
           }}
         />
       )}

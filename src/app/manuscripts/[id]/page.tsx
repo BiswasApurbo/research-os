@@ -11,6 +11,7 @@ import { newId } from "@/lib/id";
 import { STATUS_LABEL, changeStatus, diffLines, nextStatuses } from "@/lib/manuscripts";
 import { MANUSCRIPT_STATUSES, type Claim, type ClaimSource, type Data, type Manuscript, type ManuscriptStatus } from "@/lib/schema";
 import { update } from "@/lib/store";
+import { plural } from "@/lib/text";
 import { countdown, formatDate, formatInstant, formatWall, localDate, localTimeZone, wallToInstant } from "@/lib/time";
 import { StatusBadge, VENUE_TYPES, manuscriptFields, manuscriptPatch, manuscriptValues } from "../_components/common";
 
@@ -120,10 +121,10 @@ function Rows<T extends Item>({ items, empty, render, name, onEdit, onRemove }: 
 
 function DraftDiff({ versions }: { versions: Manuscript["versions"] }) {
   const withText = versions.filter((v) => v.content.trim());
-  const [a, setA] = useState(withText[withText.length - 2]?.id ?? "");
-  const [b, setB] = useState(withText[withText.length - 1]?.id ?? "");
+  const [a, setA] = useState<string | null>(null);
+  const [b, setB] = useState<string | null>(null);
   if (withText.length < 2) return <p className="border-t border-line p-4 text-sm text-soft">Add a text snapshot to two drafts to compare them.</p>;
-  const from = withText.find((v) => v.id === a) ?? withText[0];
+  const from = withText.find((v) => v.id === a) ?? withText[withText.length - 2];
   const to = withText.find((v) => v.id === b) ?? withText[withText.length - 1];
   const diff = diffLines(from.content, to.content);
   const n = (k: string) => diff?.filter((l) => l.kind === k).length ?? 0;
@@ -141,7 +142,7 @@ function DraftDiff({ versions }: { versions: Manuscript["versions"] }) {
         <p className="mt-3 text-sm text-warn">These drafts are too long to compare here.</p>
       ) : (
         <>
-          <p className="mt-3 text-sm text-soft">{n("added")} lines added, {n("removed")} removed.</p>
+          <p className="mt-3 text-sm text-soft">{plural(n("added"), "line")} added, {n("removed")} removed.</p>
           <div className="mt-2 max-h-80 overflow-auto rounded border border-line bg-page p-2 font-mono text-xs leading-5" tabIndex={0} role="region" aria-label="Line comparison">
             {diff.map((l, i) => (
               <div key={i} className={cx("whitespace-pre-wrap break-words", l.kind === "added" && "bg-ok/10 text-ok", l.kind === "removed" && "bg-bad/10 text-bad")}>

@@ -78,7 +78,7 @@ function EraseDialog({ onDone }: { onDone: (changed: boolean) => void }) {
         }}
       >
         <p className="text-sm">This removes every record from this browser. A backup is kept here first, but clearing the browser’s site data removes that too, so export a file if you may need it.</p>
-        <Field label="Type “erase” to confirm" error={error}>{(p) => <input {...p} autoFocus autoComplete="off" value={typed} onChange={(e) => setTyped(e.target.value)} />}</Field>
+        <Field label="Type “erase” to confirm" error={error}>{(p) => <input {...p} data-autofocus autoComplete="off" value={typed} onChange={(e) => setTyped(e.target.value)} />}</Field>
         <div className="flex justify-end gap-2"><Button variant="quiet" onClick={() => onDone(false)}>Cancel</Button><Button type="submit" variant="danger">Erase everything</Button></div>
       </form>
     </Dialog>

@@ -39,8 +39,9 @@ export function RoundForm({ round, onClose, onCreated }: { round?: ReviewRound; 
           due: str(v.due) ? { local: str(v.due).slice(0, 16), timezone: str(v.timezone) } : null,
           opening: str(v.opening),
         };
-        if (round) update("reviews", round.id, values);
-        else onCreated?.(create("reviews", values));
+        if (round) return update("reviews", round.id, values);
+        const made = create("reviews", values);
+        return () => onCreated?.(made);
       }}
     />
   );

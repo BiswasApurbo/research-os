@@ -25,7 +25,7 @@ function PasteReviews({ round, onClose }: { round: ReviewRound; onClose: () => v
   return (
     <Dialog open wide onClose={() => (text.trim() && !warned ? setWarned(true) : onClose())} title="Paste reviews">
       <Field label="Review text" help="Copied word for word. “Reviewer 2” on its own line starts a new reviewer; numbered points become separate comments.">
-        {(p) => <textarea {...p} autoFocus rows={8} value={text} onChange={(e) => { setText(e.target.value); setSkipped([]); setWarned(false); }} placeholder={"Reviewer 1\n1. First comment…\n2. Second comment…"} />}
+        {(p) => <textarea {...p} data-autofocus rows={8} value={text} onChange={(e) => { setText(e.target.value); setSkipped([]); setWarned(false); }} placeholder={"Reviewer 1\n1. First comment…\n2. Second comment…"} />}
       </Field>
       {found.length > 0 && (
         <fieldset className="mt-4">

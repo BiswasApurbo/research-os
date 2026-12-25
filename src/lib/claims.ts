@@ -32,15 +32,16 @@ export function traceClaim(claim: Claim, data: Data): ClaimStatus {
   const m = e?.metrics.find((x) => x.name === s.metric);
   if (!e) return { tone: "bad", label: "No source", detail: "The experiment is missing." };
   if (!m) return { tone: "bad", label: "Metric missing", detail: `${e.name} has no metric called “${s.metric}”.` };
-  if (!claim.reported.trim()) return { tone: "warn", label: "No number to check", detail: `Linked to ${m.name} = ${m.value} in ${e.name}.` };
+  const shown = Number(m.value.toPrecision(8));
+  if (!claim.reported.trim()) return { tone: "warn", label: "No number to check", detail: `Linked to ${m.name} = ${shown} in ${e.name}.` };
   // Percent-style reading only makes sense for metrics logged on the 0-1 scale.
   const unit = Math.abs(m.value) <= 1 && canonicalMetric(m.name) !== null;
   const r = parseReported(claim.reported, unit ? "unit" : "free");
   if (!r) return { tone: "warn", label: "Unreadable number", detail: `“${claim.reported}” is not a plain number.` };
   const value = !unit && r.percent ? m.value / 100 : m.value;
   const c = compare(r, value);
-  if (c.verdict === "match") return { tone: "ok", label: "Traced", detail: `${m.name} = ${m.value} in ${e.name}, which rounds to ${r.raw}.` };
+  if (c.verdict === "match") return { tone: "ok", label: "Traced", detail: `${m.name} = ${shown} in ${e.name}, which rounds to ${r.raw}.` };
   if (c.verdict === "truncated")
-    return { tone: "warn", label: "Truncated", detail: `${e.name} logged ${m.value}; rounded, that is ${c.expected}, not ${r.raw}.` };
-  return { tone: "bad", label: "Does not match source", detail: `${e.name} logged ${m.name} = ${m.value}; the manuscript says ${r.raw}.` };
+    return { tone: "warn", label: "Truncated", detail: `${e.name} logged ${shown}; rounded, that is ${c.expected}, not ${r.raw}.` };
+  return { tone: "bad", label: "Does not match source", detail: `${e.name} logged ${m.name} = ${shown}; the manuscript says ${r.raw}.` };
 }

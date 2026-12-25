@@ -50,7 +50,7 @@ function Search({ state, onClose }: { state: AppState; onClose: () => void }) {
   return (
     <>
       <input
-        autoFocus
+        data-autofocus
         type="search"
         role="combobox"
         aria-expanded="true"
@@ -146,7 +146,7 @@ export function Commands({ state }: { state: AppState }) {
     <>
       <div className="flex gap-1 md:mb-4 md:px-1">
         <Button small className="md:flex-1 md:justify-between" onClick={() => setOpen("search")} aria-keyshortcuts="Meta+K Control+K">Search <span aria-hidden="true" className="hidden font-mono text-xs text-soft md:inline">⌘K</span></Button>
-        <Button small variant="quiet" className="hidden md:inline-flex" aria-label="Keyboard shortcuts" onClick={() => setOpen("help")}>?</Button>
+        <span className="hidden md:block"><Button small variant="quiet" aria-label="Keyboard shortcuts" onClick={() => setOpen("help")}>?</Button></span>
       </div>
       <Dialog open={open === "search"} onClose={() => setOpen(null)} title="Search">
         <Search state={state} onClose={() => setOpen(null)} />

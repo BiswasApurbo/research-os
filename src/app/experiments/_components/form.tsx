@@ -81,8 +81,9 @@ export function ExperimentForm({ source, mode, onClose, onCreated }: { source?: 
       }}
       onSave={(v) => {
         const values = read(v);
-        if (mode === "edit" && source) update("experiments", source.id, values);
-        else onCreated?.(create("experiments", values));
+        if (mode === "edit" && source) return update("experiments", source.id, values);
+        const made = create("experiments", values);
+        return () => onCreated?.(made);
       }}
     />
   );

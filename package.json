@@ -10,7 +10,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "seed": "tsx scripts/seed.ts",
-    "check": "npm run typecheck && npm run lint && npm test && npm run seed && npm run build"
+    "check": "npm run typecheck && npm run lint && npm test && npm run seed && npm run build",
+    "playtest": "tsx scripts/playtest.mts"
   },
   "dependencies": {
     "jspdf": "^4.2.1",

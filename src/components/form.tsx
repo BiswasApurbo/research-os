@@ -28,8 +28,11 @@ type Props = {
   initial: FormValues;
   submitLabel?: string;
   onClose: () => void;
-  /** Throw an Error to keep the dialog open and show its message. */
-  onSave: (values: FormValues) => void;
+  /**
+   * Throw an Error to keep the dialog open and show its message. Return a function
+   * to run after closing; navigation belongs there, because closing may change the address.
+   */
+  onSave: (values: FormValues) => void | (() => void);
   /** Extra checks, keyed by field name. */
   validate?: (values: FormValues) => Record<string, string>;
 };
@@ -78,7 +81,10 @@ export function FormDialog({ title, fields, initial, submitLabel = "Save", onClo
       e.currentTarget.querySelector<HTMLElement>(`[name="${first.name}"]`)?.focus();
       return;
     }
-    if (attempt(() => onSave(values))) onClose();
+    const after: (() => void)[] = [];
+    if (!attempt(() => after.push(onSave(values) ?? (() => {})))) return;
+    onClose();
+    after.forEach((run) => run());
   };
 
   return (
@@ -107,7 +113,7 @@ export function FormDialog({ title, fields, initial, submitLabel = "Save", onClo
             return (
               <Field key={f.name} label={f.label} help={f.help} error={errors[f.name]} optional={!f.required && f.type !== "select"} className={f.half ? "" : "sm:col-span-2"}>
                 {({ className, ...a }) => {
-                  const p = { ...a, name: f.name, className: cx(className, f.mono && "font-mono"), placeholder: f.placeholder, autoFocus: i === 0, "aria-required": f.required };
+                  const p = { ...a, name: f.name, className: cx(className, f.mono && "font-mono"), placeholder: f.placeholder, "data-autofocus": i === 0 || undefined, "aria-required": f.required };
                   if (f.type === "textarea") return <textarea {...p} rows={f.rows ?? 4} value={text} onChange={(e) => set(f.name, e.target.value)} />;
                   if (f.type === "select")
                     return (

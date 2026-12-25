@@ -161,7 +161,7 @@ function Workbench({ saved, example }: { saved: Verification | null; example?: E
             setTitle(values.title);
             if (saved) return update("verifications", saved.id, values);
             const made = create("verifications", { ...values, input });
-            router.replace(`/verifier?open=${made.id}`, { scroll: false });
+            return () => router.replace(`/verifier?open=${made.id}`, { scroll: false });
           }}
         />
       )}
